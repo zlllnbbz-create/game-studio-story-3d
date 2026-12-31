@@ -1,0 +1,39 @@
+{
+  "id": "./index.html",
+  "name": "游戏工坊物语 3D · Studio Dev Story",
+  "short_name": "游戏工坊3D",
+  "description": "纯原创代码 + Kenney CC0 3D 资产构建的游戏公司深度模拟经营：主机授权世代演进、80组类型×题材相性、四阶段开发消Bug、游戏展与自研殿堂主机",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#efe6cf",
+  "theme_color": "#6b3e1d",
+  "icons": [
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

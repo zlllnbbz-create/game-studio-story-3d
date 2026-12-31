@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="游戏工坊3D" />
+  <meta name="theme-color" content="#6b3e1d" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>游戏工坊物语 3D · Studio Dev Story</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand-cluster">
+      <span class="brand-badge">3D 单品深度版</span>
+      <h1 class="brand-title">游戏工坊物语 3D</h1>
+    </div>
+
+    <div class="hud-strip" aria-label="工作室核心经营指标">
+      <div class="hud-pill"><span id="hud-date">1年 4月 1周</span></div>
+      <div class="hud-pill"><span>资金</span><strong id="hud-cash">¥28,000</strong></div>
+      <div class="hud-pill is-blue"><span>研究</span><strong id="hud-res">💡18</strong></div>
+      <div class="hud-pill is-green"><span>粉丝</span><strong id="hud-fans">260</strong></div>
+      <div class="hud-pill is-purple"><span>殿堂</span><strong id="hud-trophies">🏆0</strong></div>
+    </div>
+
+    <div class="ctrl-cluster">
+      <div class="seg-ctrl" role="group" aria-label="研发时间倍速">
+        <button type="button" data-spd="0">暂停</button>
+        <button type="button" data-spd="1" class="is-active">1×</button>
+        <button type="button" data-spd="3">3×</button>
+        <button type="button" data-spd="6">6×</button>
+      </div>
+      <button type="button" class="s-btn" id="audio-btn" aria-pressed="true">音效: 开</button>
+    </div>
+  </header>
+
+  <main class="studio-workspace">
+    <!-- LEFT COLUMN: 3D VOLUMETRIC OFFICE DIORAMA + LIVE 4-PHASE DEV MONITOR -->
+    <section class="stage-column">
+      <div class="viewport-frame" id="viewport-frame">
+        <div class="office-badge-top" id="office-badge">Lv.1 街角车库创客室 · 3/4 工位</div>
+        <canvas id="studio-webgl" aria-label="3D游戏工作室微缩沙盘"></canvas>
+        <canvas id="studio-overlay" aria-hidden="true"></canvas>
+        <div class="cam-hud-top">
+          <button type="button" class="cam-pill" id="cam-rot-btn" title="快捷键 Q / E">⟲ 旋转 90°</button>
+          <button type="button" class="cam-pill" id="cam-zoom-btn">🔍 近景</button>
+          <button type="button" class="cam-pill" id="cam-pixel-btn">✨ 3D微缩</button>
+        </div>
+      </div>
+
+      <!-- LIVE 4-PHASE GAME DEVELOPMENT & BUG SQUASHING MONITOR -->
+      <section class="monitor-card" aria-label="实时研发进度与四维品质监控">
+        <div class="monitor-top">
+          <div>
+            <strong id="monitor-title" style="font-size: 0.95rem;">当前空闲：请在右侧「开发企划」立项新作或承接外包</strong>
+            <span class="phase-tag" id="monitor-phase-tag">待命企划中</span>
+          </div>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;" id="monitor-actions"></div>
+        </div>
+
+        <div class="prog-track">
+          <div class="prog-fill" id="monitor-prog-bar" style="width: 0%"></div>
+        </div>
+
+        <div class="dev-metrics-grid">
+          <div class="metric-chip m-fun"><span>趣味性</span><strong id="m-fun">0</strong></div>
+          <div class="metric-chip m-cre"><span>独创性</span><strong id="m-cre">0</strong></div>
+          <div class="metric-chip m-gfx"><span>画面表现</span><strong id="m-gfx">0</strong></div>
+          <div class="metric-chip m-snd"><span>音乐音效</span><strong id="m-snd">0</strong></div>
+          <div class="metric-chip m-bug"><span>残留 Bug</span><strong id="m-bug">0</strong></div>
+        </div>
+
+        <div id="sales-banner" class="s-row is-gold" hidden>
+          <div class="s-row-info">
+            <strong id="sales-title">发售热销中</strong>
+            <span id="sales-sub">首周销量统计中...</span>
+          </div>
+          <strong class="chart-num" id="sales-rank" style="color: #b55b00; font-size: 1rem;">榜首 #1</strong>
+        </div>
+      </section>
+
+      <!-- INDUSTRY NEWS & STUDIO CHRONICLE -->
+      <section class="monitor-card" aria-label="业界速报与工作室动态">
+        <div class="sec-head">
+          <strong style="font-size: 0.82rem; color: var(--wood-dark);">📰 游戏业界速报与研发手札</strong>
+          <span class="sec-sub">主机更迭 · 杂志风评 · 奖项动态</span>
+        </div>
+        <div class="news-ticker-grid" id="news-ticker-grid"></div>
+      </section>
+    </section>
+
+    <!-- RIGHT COLUMN: 5-TAB DEEP MANAGEMENT NOTEBOOK -->
+    <aside class="notebook-drawer">
+      <div class="s-tablist" role="tablist" aria-label="工作室经营菜单">
+        <button type="button" role="tab" class="s-tab" id="ktab-dev" aria-selected="true" aria-controls="kpanel-dev">开发企划</button>
+        <button type="button" role="tab" class="s-tab" id="ktab-staff" aria-selected="false" aria-controls="kpanel-staff">团队培养</button>
+        <button type="button" role="tab" class="s-tab" id="ktab-console" aria-selected="false" aria-controls="kpanel-console">主机自研</button>
+        <button type="button" role="tab" class="s-tab" id="ktab-expo" aria-selected="false" aria-controls="kpanel-expo">展会殿堂</button>
+        <button type="button" role="tab" class="s-tab" id="ktab-office" aria-selected="false" aria-controls="kpanel-office">工作室</button>
+      </div>
+
+      <!-- TAB 1: NEW GAME PROPOSAL & CONTRACT COMMISSIONS -->
+      <div id="kpanel-dev" role="tabpanel" aria-labelledby="ktab-dev" class="s-tabpanel">
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>新游戏立项企划书</h2>
+            <span class="sec-sub" id="dev-cost-label">预估预算 ¥6,700</span>
+          </div>
+
+          <div class="form-box">
+            <div>
+              <label class="field-lbl" for="dev-title-input">作品名称（支持随机命名与殿堂续作）</label>
+              <div style="display: flex; gap: 0.38rem;">
+                <input id="dev-title-input" type="text" class="s-input" maxlength="20" value="梦幻勇者物语" />
+                <button type="button" class="s-btn" id="rand-title-btn">🎲 命名</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-lbl" for="dev-console-sel">发售主机平台</label>
+                <select id="dev-console-sel" class="s-select"></select>
+              </div>
+              <div>
+                <label class="field-lbl" for="dev-policy-sel">研发方针投入</label>
+                <select id="dev-policy-sel" class="s-select">
+                  <option value="normal">稳健打磨 (标准预算)</option>
+                  <option value="rush">爆肝冲刺 (速度×1.4 / 多Bug)</option>
+                  <option value="deluxe">品质至上 (1.8×预算 / 冲殿堂)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-lbl" for="dev-genre-sel">游戏类型 (随开发升级)</label>
+                <select id="dev-genre-sel" class="s-select"></select>
+              </div>
+              <div>
+                <label class="field-lbl" for="dev-theme-sel">世界观题材 (80组相性)</label>
+                <select id="dev-theme-sel" class="s-select"></select>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-lbl" for="dev-lead-sel">指派主创监督 (决定企划/美术/音乐爆发加成)</label>
+              <select id="dev-lead-sel" class="s-select"></select>
+            </div>
+
+            <div class="sec-sub" id="dev-affinity-hint" style="font-weight: 800; color: #b55b00;">
+              相性预测：？ 尚未尝试过的类型×题材组合
+            </div>
+
+            <button type="button" class="s-btn s-btn-gold" id="start-game-btn" style="padding: 0.5rem;">
+              🚀 正式立项启动四阶段研发
+            </button>
+          </div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>软件外包委托（稳赚周转金）</h2>
+            <span class="sec-sub">零亏损累积资金与研究点</span>
+          </div>
+          <div class="s-list" id="contract-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 2: STAFF ROSTER, TRAINING & 8 JOB PROMOTIONS -->
+      <div id="kpanel-staff" role="tabpanel" aria-labelledby="ktab-staff" class="s-tabpanel" hidden>
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>在职研发团队与转职</h2>
+            <span class="sec-sub" id="staff-cap-label">在职 3 / 4 工位</span>
+          </div>
+          <div>
+            <label class="field-lbl" for="training-sel">选择特训课程（点击成员右侧「特训」立即施教）</label>
+            <select id="training-sel" class="s-select"></select>
+          </div>
+          <div class="s-list" id="hired-staff-list"></div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>猎头人才市场招募</h2>
+            <span class="sec-sub">扩建办公室可容纳至 8 人</span>
+          </div>
+          <div class="s-list" id="recruit-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 3: CONSOLE LICENSES & IN-HOUSE HARDWARE CONSOLE R&D -->
+      <div id="kpanel-console" role="tabpanel" aria-labelledby="ktab-console" class="s-tabpanel" hidden>
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>本社自研次世代主机工程</h2>
+            <span class="sec-sub">终极梦想 · 78% 统治级市占</span>
+          </div>
+          <div id="custom-console-box"></div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>各世代主机开发授权书</h2>
+            <span class="sec-sub">市占率决定首发销量上限</span>
+          </div>
+          <div class="s-list" id="console-license-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 4: GAMEDEX EXPO, HALL OF FAME & AFFINITY COMPENDIUM -->
+      <div id="kpanel-expo" role="tabpanel" aria-labelledby="ktab-expo" class="s-tabpanel" hidden>
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>Gamedex 全球游戏展参展</h2>
+            <span class="sec-sub">引爆粉丝增长与知名度</span>
+          </div>
+          <div class="s-list" id="expo-action-box"></div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>历代发售作品与殿堂续作</h2>
+            <span class="sec-sub" id="works-total-label">累计发售 0 作</span>
+          </div>
+          <div class="s-list" id="hall-of-fame-list"></div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>已发现神作相性图鉴</h2>
+            <span class="sec-sub" id="combo-count-label">已解锁 0 组</span>
+          </div>
+          <div class="s-list" id="affinity-book-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 5: 3D OFFICE EXPANSION, STUDIO PROPS & SAVE DATA -->
+      <div id="kpanel-office" role="tabpanel" aria-labelledby="ktab-office" class="s-tabpanel" hidden>
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>3D 办公大楼扩建搬迁</h2>
+            <span class="sec-sub">解锁更多 3D 研发工位</span>
+          </div>
+          <div id="office-upgrade-box"></div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>工作室 3D 硬件与福利设施</h2>
+            <span class="sec-sub">实装进 3D 沙盘并永久增益</span>
+          </div>
+          <div class="s-list" id="studio-props-list"></div>
+        </section>
+
+        <section class="s-section">
+          <div class="sec-head">
+            <h2>本地自动存档与备份</h2>
+            <span class="sec-sub">支持离线畅玩与跨设备迁移</span>
+          </div>
+          <div style="display: flex; gap: 0.42rem; flex-wrap: wrap;">
+            <button type="button" class="s-btn" id="export-save-btn">导出存档 (.json)</button>
+            <button type="button" class="s-btn" id="import-save-btn">导入存档 (.json)</button>
+            <input type="file" id="import-save-file" accept="application/json,.json" hidden />
+            <button type="button" class="s-btn" id="reset-save-btn" style="color: #c92a2a;">新周目重置</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 4-CRITIC MAGAZINE REVIEW & ANNUAL GOTY CEREMONY DIALOG -->
+  <dialog class="s-dialog" id="review-dialog" aria-labelledby="dlg-title">
+    <h2 id="dlg-title" style="margin: 0 0 0.2rem; font-size: 1.15rem; color: var(--wood-dark);">周刊游戏通 · 发售评分审查</h2>
+    <div id="dlg-sub" class="sec-sub"></div>
+    <div class="critic-grid" id="dlg-critics"></div>
+    <div id="dlg-summary" style="padding: 0.65rem; background: var(--bg-cream); border-radius: 9px; margin-bottom: 0.85rem; font-weight: 700;"></div>
+    <div style="display: flex; justify-content: flex-end;">
+      <button type="button" class="s-btn s-btn-gold" id="dlg-close-btn">确认并开启首周发售</button>
+    </div>
+  </dialog>
+
+  <div class="toast-pop" id="toast-pop" role="status" aria-live="polite"></div>
+
+  <script defer src="./vendor/three-bundle.js"></script>
+  <script defer src="./assets/studio-models-bundle.js"></script>
+  <script defer src="./studio-data.js"></script>
+  <script defer src="./studio-3d.js"></script>
+  <script defer src="./studio-app.js"></script>
+</body>
+</html>
